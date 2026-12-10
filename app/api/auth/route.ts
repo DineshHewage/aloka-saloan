@@ -1,11 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
 import authUserSchema from "@/dto/userAuthenticationRequest";
-import { Result } from "pg";
 import prisma from "@/lib/prisma";
 import { compare } from "bcryptjs";
-import { console } from "inspector";
-import { Role } from "@/app/generated/prisma/enums";
 import { SignJWT } from "jose";
 
 export async function POST(req: NextRequest) {
@@ -62,9 +58,12 @@ export async function POST(req: NextRequest) {
     const isPasswordValid = await compare(password, selectedUser.password);
 
     if (!isPasswordValid) {
-      return NextResponse.json({
-        message: "Invalid email or password",
-      });
+      return NextResponse.json(
+        {
+          message: "Invalid email or password",
+        },
+        { status: 401 },
+      );
     }
 
     // check the account status
