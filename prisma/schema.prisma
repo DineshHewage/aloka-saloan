@@ -32,6 +32,10 @@ enum Permission {
   READ_APPOINTMENT
   UPDATE_APPOINTMENT
   DELETE_APPOINTMENT
+  CREATE_PRODUCT
+  READ_PRODUCT
+  UPDATE_PRODUCT
+  DELETE_PRODUCT
 }
 
 enum Status {
@@ -48,7 +52,7 @@ model User {
   password  String
   role      Role @default(CUSTOMER)// admin, staff, customer
   image String @default("/images/default-user.png")
-  permissions Permission[]
+  permissions Permission[] @default([])
   status Status @default(ACTIVE)
   createdAt DateTime @default(now())
   lastLogin DateTime? 

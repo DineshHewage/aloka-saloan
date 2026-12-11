@@ -85,7 +85,7 @@ export async function POST(req: NextRequest) {
       lastName: selectedUser.lastName,
       role: selectedUser.role,
       image: selectedUser.image,
-      permisions: selectedUser.permissions,
+      permissions: selectedUser.permissions,
     };
 
     // Read the secret key from the .env file (only our server knows it)

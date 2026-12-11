@@ -20,6 +20,6 @@ export function hasPermission(
   user: { role: Role; permissions: Permission[] },
   needed: Permission,
 ): boolean {
-  const allowed = [...ROLE_PERMISSIONS[user.role], ...user.permissions];
+  const allowed = [...ROLE_PERMISSIONS[user.role], ...(user.permissions ?? [])];
   return allowed.includes(Permission.ALL) || allowed.includes(needed);
 }
